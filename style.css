@@ -923,6 +923,103 @@ footer {
   to { opacity: 1; }
 }
 
+/* ========== CONCOURSER DEPARTURE MODAL ========== */
+#leave-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 6, 10, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+#leave-modal.open {
+  display: flex;
+}
+
+#leave-modal .lm-card {
+  background: var(--bg-elevated);
+  border: var(--border);
+  max-width: 460px;
+  width: calc(100% - 48px);
+  padding: 28px 26px;
+  position: relative;
+}
+
+#leave-modal .lm-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 14px;
+}
+
+#leave-modal .lm-desc {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--grey);
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--grey-dim);
+}
+
+#leave-modal .lm-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--body-text);
+}
+
+#leave-modal .lm-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+#leave-modal .lm-actions button {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px 26px;
+  transition: background 0.2s, color 0.2s;
+}
+
+#leave-modal .lm-yes {
+  background: var(--amber);
+  color: #0a0a0a;
+  border: 1px solid var(--amber);
+}
+
+#leave-modal .lm-yes:hover {
+  background: #d07ee6;
+}
+
+#leave-modal .lm-no {
+  background: none;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+}
+
+#leave-modal .lm-no:hover {
+  background: rgba(190, 92, 216, 0.14);
+}
+
+#leave-modal .lm-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--grey);
+  font-size: 20px;
+  line-height: 1;
+}
+
 /* ========== UTILITY ========== */
 .sr-only {
   position: absolute;

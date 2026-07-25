@@ -137,7 +137,7 @@
     <a href="https://www.cncrsr.com/" id="concourse-card" class="product-card slide-left" style="--card-tilt: -0.6deg;">
       <span class="card-label">Live. Scaled. Stable.</span>
       <h3 class="card-title">Concourser</h3>
-      <p class="card-desc">Our flagship project: an end-to-end attendance, meal allowance, and POS platform for university campuses, currently in production at a top-100 university.</p>
+      <p class="card-desc">Our flagship project: an end-to-end attendance, meals, allowances, and POS ledger platform for institutional campuses, currently in production at a top-100 university.</p>
       <span class="card-status">// deployed</span>
     </a>
 
@@ -256,6 +256,19 @@
   <img src="assets/logo-mark.svg" alt="" class="footer-logo" width="16" height="16" aria-hidden="true">
   &copy; 2026 Rikoukei Labs.
 </footer>
+
+<div id="leave-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title-txt">
+  <div class="lm-card">
+    <button class="lm-close" aria-label="Close">&times;</button>
+    <p class="lm-title" id="lm-title-txt">// DEPARTURE CHECK</p>
+    <p class="lm-desc">Concourser is our campus operations platform for attendance, meals, allowances, and point-of-sale ledger concerns. It has its own separate website.</p>
+    <p class="lm-text">Are you sure that you want to leave the Rikoukei Labs company site to visit the Concourser product site?</p>
+    <div class="lm-actions">
+      <button class="lm-yes" type="button">Yes</button>
+      <button class="lm-no" type="button">No</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function() {
@@ -406,30 +419,58 @@
     document.querySelectorAll('.warp-out').forEach(function (n) { n.remove(); });
   });
 
-  if (concourseCard) {
+  var leaveModal = document.getElementById('leave-modal');
+
+  function warpToConcourse(x, y) {
+    var dest = concourseCard.getAttribute('href') + '?warp=1';
+
+    /* Reduced motion skips the animation but still leaves the site. */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.location.href = dest;
+      return;
+    }
+
+    var ov = document.createElement('div');
+    ov.className = 'warp-out';
+    ov.style.setProperty('--cx', x + 'px');
+    ov.style.setProperty('--cy', y + 'px');
+    ov.innerHTML =
+      '<div class="wfill"></div>' +
+      '<span class="wring"></span>' +
+      '<span class="wring"></span>' +
+      '<span class="wring"></span>' +
+      '<span class="wlabel">// LAUNCHING : CONCOURSE</span>';
+    document.body.appendChild(ov);
+
+    setTimeout(function() { window.location.href = dest; }, 760);
+  }
+
+  if (concourseCard && leaveModal) {
+    var originX = 0, originY = 0;
+
+    var closeLeave = function () { leaveModal.classList.remove('open'); };
+
     concourseCard.addEventListener('click', function(e) {
-      /* Let modified clicks (new tab etc.) and reduced motion fall through
-         to plain navigation. */
+      /* Let modified clicks (new tab etc.) fall through to plain navigation. */
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       e.preventDefault();
-      var dest = concourseCard.getAttribute('href') + '?warp=1';
-
-      var ov = document.createElement('div');
-      ov.className = 'warp-out';
-      ov.style.setProperty('--cx', e.clientX + 'px');
-      ov.style.setProperty('--cy', e.clientY + 'px');
-      ov.innerHTML =
-        '<div class="wfill"></div>' +
-        '<span class="wring"></span>' +
-        '<span class="wring"></span>' +
-        '<span class="wring"></span>' +
-        '<span class="wlabel">// LAUNCHING : CONCOURSE</span>';
-      document.body.appendChild(ov);
-
-      setTimeout(function() { window.location.href = dest; }, 760);
+      originX = e.clientX;
+      originY = e.clientY;
+      leaveModal.classList.add('open');
     });
+
+    leaveModal.querySelector('.lm-yes').addEventListener('click', function (ev) {
+      closeLeave();
+      warpToConcourse(ev.clientX || originX, ev.clientY || originY);
+    });
+    leaveModal.querySelector('.lm-no').addEventListener('click', closeLeave);
+    leaveModal.querySelector('.lm-close').addEventListener('click', closeLeave);
+    leaveModal.addEventListener('click', function (ev) { if (ev.target === leaveModal) closeLeave(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeLeave(); });
+
+    /* Back/forward cache can restore the page with the modal still open. */
+    window.addEventListener('pageshow', closeLeave);
   }
 
 })();
