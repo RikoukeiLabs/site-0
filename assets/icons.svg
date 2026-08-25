@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="circuit" viewBox="0 0 600 800">
+      <!-- Circuit trace lines -->
+      <line x1="100" y1="0" x2="100" y2="300" stroke="#be5cd8" stroke-width="1"/>
+      <line x1="100" y1="300" x2="300" y2="300" stroke="#be5cd8" stroke-width="1"/>
+      <line x1="300" y1="300" x2="300" y2="500" stroke="#be5cd8" stroke-width="1"/>
+      <line x1="300" y1="500" x2="500" y2="500" stroke="#be5cd8" stroke-width="1"/>
+      <line x1="200" y1="100" x2="200" y2="600" stroke="#be5cd8" stroke-width="0.5"/>
+      <line x1="400" y1="50" x2="400" y2="700" stroke="#be5cd8" stroke-width="0.5"/>
+      <line x1="50" y1="200" x2="550" y2="200" stroke="#be5cd8" stroke-width="0.5"/>
+      <line x1="50" y1="450" x2="550" y2="450" stroke="#be5cd8" stroke-width="0.5"/>
+      <line x1="500" y1="100" x2="500" y2="400" stroke="#be5cd8" stroke-width="1"/>
+      <line x1="500" y1="400" x2="350" y2="400" stroke="#be5cd8" stroke-width="1"/>
+      <line x1="150" y1="550" x2="450" y2="550" stroke="#be5cd8" stroke-width="0.5"/>
+      <line x1="150" y1="550" x2="150" y2="750" stroke="#be5cd8" stroke-width="0.5"/>
+      <!-- Nodes -->
+      <circle cx="100" cy="300" r="4" fill="#be5cd8"/>
+      <circle cx="300" cy="300" r="3" fill="#be5cd8"/>
+      <circle cx="300" cy="500" r="4" fill="#be5cd8"/>
+      <circle cx="500" cy="500" r="3" fill="#be5cd8"/>
+      <circle cx="500" cy="400" r="4" fill="#be5cd8"/>
+      <circle cx="200" cy="200" r="3" fill="#be5cd8"/>
+      <circle cx="400" cy="450" r="3" fill="#be5cd8"/>
+      <rect x="195" y="595" width="10" height="10" stroke="#be5cd8" stroke-width="1" fill="none"/>
+      <rect x="345" y="395" width="10" height="10" stroke="#be5cd8" stroke-width="1" fill="none"/>
+    </symbol>
+</svg>
