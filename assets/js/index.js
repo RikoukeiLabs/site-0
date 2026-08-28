@@ -29,8 +29,8 @@
 
   var titleWords = titleEl.querySelectorAll('.word');
 
-  var taglineText = "We make things that hold up.";
-  var subText = "Structa durant, Structum manet.";
+  var taglineText = "Beyond imagination, through craftsmanship.";
+  var subText = "Ultra imaginationem, per artificium.";
 
   function wrapWords(text) {
     return text.split(' ').map(function(w) {
