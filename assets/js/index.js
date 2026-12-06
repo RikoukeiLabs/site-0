@@ -138,19 +138,22 @@
     }
   }, { passive: true });
 
-  /* ========== CONCOURSE WARP TRANSITION ========== */
-  var concourseCard = document.getElementById('concourse-card');
+  /* ========== DEPARTURE MODAL + WARP TRANSITION ==========
+     Every card with data-leave asks before leaving for its own site. The modal
+     text comes from the card: data-leave (product name), data-leave-desc and,
+     for Concourser only, data-warp (its site plays a matching warp-in). */
+  var leaveCards = document.querySelectorAll('[data-leave]');
 
-  /* If the page is restored from the back/forward cache after warping to
-     Concourse, the overlay is still in the DOM. Clear it. */
+  /* If the page is restored from the back/forward cache after warping out,
+     the overlay is still in the DOM. Clear it. */
   window.addEventListener('pageshow', function () {
     document.querySelectorAll('.warp-out').forEach(function (n) { n.remove(); });
   });
 
   var leaveModal = document.getElementById('leave-modal');
 
-  function warpToConcourse(x, y) {
-    var dest = concourseCard.getAttribute('href') + '?warp=1';
+  function warpTo(card, x, y) {
+    var dest = card.getAttribute('href') + (card.hasAttribute('data-warp') ? '?warp=1' : '');
 
     /* Reduced motion skips the animation but still leaves the site. */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -167,30 +170,38 @@
       '<span class="wring"></span>' +
       '<span class="wring"></span>' +
       '<span class="wring"></span>' +
-      '<span class="wlabel">// LAUNCHING : CONCOURSE</span>';
+      '<span class="wlabel"></span>';
+    ov.querySelector('.wlabel').textContent = '// LAUNCHING : ' + card.getAttribute('data-leave').toUpperCase();
     document.body.appendChild(ov);
 
     setTimeout(function() { window.location.href = dest; }, 760);
   }
 
-  if (concourseCard && leaveModal) {
-    var originX = 0, originY = 0;
+  if (leaveCards.length && leaveModal) {
+    var originX = 0, originY = 0, target = null;
+    var descEl = leaveModal.querySelector('.lm-desc');
+    var textEl = leaveModal.querySelector('.lm-text');
 
     var closeLeave = function () { leaveModal.classList.remove('open'); };
 
-    concourseCard.addEventListener('click', function(e) {
-      /* Let modified clicks (new tab etc.) fall through to plain navigation. */
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    leaveCards.forEach(function (card) {
+      card.addEventListener('click', function(e) {
+        /* Let modified clicks (new tab etc.) fall through to plain navigation. */
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
-      e.preventDefault();
-      originX = e.clientX;
-      originY = e.clientY;
-      leaveModal.classList.add('open');
+        e.preventDefault();
+        target = card;
+        originX = e.clientX;
+        originY = e.clientY;
+        descEl.textContent = card.getAttribute('data-leave-desc');
+        textEl.textContent = 'Are you sure that you want to leave the Rikoukei Labs company site to visit the ' + card.getAttribute('data-leave') + ' product site?';
+        leaveModal.classList.add('open');
+      });
     });
 
     leaveModal.querySelector('.lm-yes').addEventListener('click', function (ev) {
       closeLeave();
-      warpToConcourse(ev.clientX || originX, ev.clientY || originY);
+      if (target) warpTo(target, ev.clientX || originX, ev.clientY || originY);
     });
     leaveModal.querySelector('.lm-no').addEventListener('click', closeLeave);
     leaveModal.querySelector('.lm-close').addEventListener('click', closeLeave);

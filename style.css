@@ -466,17 +466,14 @@ nav.nav-scrolled {
     gap: 28px;
   }
 
-  /* BILAAR: the Bilaar card is currently hidden, leaving 5 product cards.
-     Cards 1–4 fill two normal rows; card 5 (last) is the full-width offset card.
-     TO RESTORE BILAAR (6 cards), replace the rule below with:
-       :nth-child(3) { grid-column: 1 / -1; max-width: 65%; margin-left: auto; }
-       :nth-child(6) { grid-column: 1 / -1; max-width: 65%; margin-left: 0; }
+  /* Cards fill rows of two. When the count is odd, the last card becomes the full-width offset card.
+     BILAAR: the Bilaar card is currently hidden; restoring it only adds one more card to the rows.
   */
   .product-card {
     margin-left: 0;
     max-width: none;
   }
-  .product-card:nth-child(5) {
+  .product-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     max-width: 65%;
     margin-left: 0;
