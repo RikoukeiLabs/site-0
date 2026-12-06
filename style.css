@@ -221,6 +221,21 @@ nav.nav-scrolled {
   color: var(--amber);
 }
 
+/* With the product links the bar holds 08 items: keep each on one line, and tighten it between the phone menu and wide screens. */
+.nav-links a {
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+}
+
 /* ========== HERO ========== */
 .hero {
   position: relative;
