@@ -1,0 +1,18 @@
+{
+  // rikoukeilabs.com company website, served as Cloudflare Workers static assets (Cloudflare recommends Workers over Pages for new projects).
+  "name": "site-0",
+  "account_id": "21db50868edc2d4f1716afd3ac4e47c8",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  // The bare domain is attached too; the zone's redirect rule still sends it to www before this Worker runs.
+  "routes": [
+    { "pattern": "www.rikoukeilabs.com", "custom_domain": true },
+    { "pattern": "rikoukeilabs.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".",
+    // Missing paths get 404.html with a 404 status, as on Pages.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
