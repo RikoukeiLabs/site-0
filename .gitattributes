@@ -1,7 +1,7 @@
 # Line-ending policy for a cross-platform team (Windows, macOS, Linux). Without this file, each contributor's local core.autocrlf setting decides how line endings are stored, which produces phantom whole-file diffs and the "LF will be replaced by CRLF" warnings. With it, the repository is the single source of truth and every clone behaves the same regardless of local config. If a file ever does look fully rewritten again, run `git add --renormalize .` once.
 
-# Default: git decides what is text, stores it as LF in the repository, and checks it out with the platform's native ending.
-* text=auto
+# Default: git decides what is text, stores it as LF in the repository, and checks it out as LF on every platform, so Windows shows no line-ending warnings.
+* text=auto eol=lf
 
 # Spelled out so nothing depends on git guessing.
 *.html         text
